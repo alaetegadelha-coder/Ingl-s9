@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #1a7a4a;
+    --verde-light: #d4f0e2;
+    --azul: #1a4f8a;
+    --azul-light: #d0e8ff;
+    --laranja: #c95e00;
+    --laranja-light: #ffe4cc;
+    --roxo: #6c3483;
+    --roxo-light: #ead5f5;
+    --vermelho: #b02020;
+    --vermelho-light: #fdd8d8;
+    --amarelo: #8a6800;
+    --amarelo-light: #fff3cc;
+    --cinza: #444;
+    --cinza-light: #f4f4f6;
+    --branco: #ffffff;
+    --sombra: 0 2px 8px rgba(0,0,0,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito Sans', sans-serif;
+    background: #f0f3f8;
+    min-height: 100vh;
+    padding: 20px 12px 40px;
+  }
+
+  .page-title {
+    font-family: 'Nunito', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: #1a2a4a;
+    text-align: center;
+    margin-bottom: 4px;
+    letter-spacing: -0.5px;
+  }
+  .page-sub {
+    font-size: 12px;
+    color: #666;
+    text-align: center;
+    margin-bottom: 18px;
+    font-weight: 600;
+  }
+
+  /* LEGENDA */
+  .legenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .leg-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: white;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    box-shadow: var(--sombra);
+  }
+  .leg-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* SEMANA HEADER */
+  .semana-bloco {
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--sombra);
+    margin-bottom: 18px;
+    overflow: hidden;
+  }
+
+  .semana-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+    color: white;
+  }
+
+  .semana-tag {
+    background: rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  /* GRID DE DIAS */
+  .dias-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+  }
+
+  .dia-col {
+    border-right: 1px solid #eee;
+    min-height: 80px;
+  }
+  .dia-col:last-child { border-right: none; }
+
+  .dia-header {
+    text-align: center;
+    padding: 7px 4px 5px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 11px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #eee;
+    background: #fafafa;
+  }
+
+  .dia-content {
+    padding: 8px 6px;
+    min-height: 90px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  /* AULA CARD */
+  .aula-card {
+    border-radius: 8px;
+    padding: 7px 8px;
+    font-size: 11px;
+    line-height: 1.35;
+    position: relative;
+    cursor: default;
+    transition: transform 0.15s, box-shadow 0.15s;
+    border-left: 3px solid transparent;
+  }
+  .aula-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 10;
+  }
+
+  .aula-numero {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 16px;
+    line-height: 1;
+    opacity: 0.25;
+    position: absolute;
+    top: 4px;
+    right: 7px;
+  }
+  .aula-tipo {
+    font-weight: 800;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .aula-titulo {
+    font-weight: 700;
+    font-size: 11px;
+    margin-bottom: 2px;
+  }
+  .aula-desc {
+    font-size: 10px;
+    opacity: 0.8;
+    font-weight: 600;
+  }
+  .aula-badge {
+    display: inline-block;
+    border-radius: 10px;
+    padding: 1px 6px;
+    font-size: 8.5px;
+    font-weight: 800;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  /* TIPOS DE AULA */
+  .tipo-conteudo {
+    background: var(--azul-light);
+    border-left-color: var(--azul);
+    color: var(--azul);
+  }
+  .tipo-atividade {
+    background: var(--verde-light);
+    border-left-color: var(--verde);
+    color: var(--verde);
+  }
+  .tipo-ludica {
+    background: var(--laranja-light);
+    border-left-color: var(--laranja);
+    color: var(--laranja);
+  }
+  .tipo-avaliacao {
+    background: var(--vermelho-light);
+    border-left-color: var(--vermelho);
+    color: var(--vermelho);
+  }
+  .tipo-revisao {
+    background: var(--amarelo-light);
+    border-left-color: var(--amarelo);
+    color: var(--amarelo);
+  }
+  .tipo-recuperacao {
+    background: var(--roxo-light);
+    border-left-color: var(--roxo);
+    color: var(--roxo);
+  }
+  .tipo-producao {
+    background: #e8f5e9;
+    border-left-color: #2e7d32;
+    color: #2e7d32;
+  }
+  .tipo-consolidacao {
+    background: #e8eaf6;
+    border-left-color: #3949ab;
+    color: #3949ab;
+  }
+
+  /* VAZIO */
+  .dia-vazio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 90px;
+    color: #ddd;
+    font-size: 20px;
+  }
+
+  /* CORES POR SEMANA */
+  .s1 { background: linear-gradient(135deg, #1a4f8a, #1a7a4a); }
+  .s2 { background: linear-gradient(135deg, #1a7a4a, #2e86ab); }
+  .s3 { background: linear-gradient(135deg, #2e86ab, #1a7a4a); }
+  .s4 { background: linear-gradient(135deg, #1a7a4a, #0d5c3a); }
+  .s5 { background: linear-gradient(135deg, #0d5c3a, #1a4f8a); }
+  .s6 { background: linear-gradient(135deg, #1a4f8a, #0d5c3a); }
+  .s7 { background: linear-gradient(135deg, #8a6800, #c8a000); }
+  .s8 { background: linear-gradient(135deg, #b02020, #d63031); }
+  .s9 { background: linear-gradient(135deg, #6c3483, #8e44ad); }
+  .s10 { background: linear-gradient(135deg, #c95e00, #e67e22); }
+  .s11 { background: linear-gradient(135deg, #e67e22, #c95e00); }
+  .s12 { background: linear-gradient(135deg, #2e7d32, #43a047); }
+  .s13 { background: linear-gradient(135deg, #3949ab, #1a4f8a); }
+
+  @media (max-width: 600px) {
+    .dias-grid { grid-template-columns: repeat(3, 1fr); }
+    .dia-col:nth-child(n+4) { border-top: 1px solid #eee; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-title">📅 Planner Semanal — 2º Trimestre</div>
+<div class="page-sub">Inglês · 9º Ano · Escola do Campo · 13 Semanas · 26 Aulas</div>
+
+<div class="legenda">
+  <div class="leg-item"><div class="leg-dot" style="background:#1a4f8a"></div>Conteúdo</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#1a7a4a"></div>Atividade</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#c95e00"></div>Aula Lúdica</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#8a6800"></div>Revisão</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#b02020"></div>Avaliação</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#6c3483"></div>Recuperação</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#2e7d32"></div>Produção</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#3949ab"></div>Consolidação</div>
+</div>
+
+<div id="planner"></div>
+
+<script>
+const DIAS = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta'];
+
+const SEMANAS = [
+  {
+    num: 1, tema: 'Diagnóstico + Vocabulário do Campo', cor: 's1',
+    aulas: [
+      { dia: 1, num: 1, tipo: 'ludica', tipoLabel: '🎲 Aula Lúdica', titulo: 'Reconexão e Diagnóstico', desc: 'Dinâmica "O que eu sei?" — alunos escrevem palavras em inglês no quadro', badge: 'Diagnóstico' },
+      { dia: 3, num: 2, tipo: 'conteudo', tipoLabel: '📚 Conteúdo', titulo: 'Vocabulário do Campo', desc: 'farm · farmer · field · harvest · plant · animals', badge: 'Vocabulário' },
+    ]
+  },
+  {
+    num: 2, tema: 'Vocabulário Ampliado + Presente Simples', cor: 's2',
+    aulas: [
+      { dia: 1, num: 3, tipo: 'ludica', tipoLabel: '🎲 Aula Lúdica', titulo: 'Ações do Campo', desc: 'feeding · planting · watering · collecting — Jogo de Memória', badge: 'Jogo de Memória' },
+      { dia: 3, num: 4, tipo: 'atividade', tipoLabel: '✏️ Atividade', titulo: 'Presente Simples', desc: 'Texto "Life on the Farm" + frases com verbos do campo', badge: 'Presente Simples' },
+    ]
+  },
+  {
+    num: 3, tema: 'Modal Should', cor: 's3',
+    aulas: [
+      { dia: 1, num: 5, tipo: 'conteudo', tipoLabel: '📚 Conteúdo', titulo: 'Should — Conselho', desc: 'You should drink water · A farmer should rest', badge: 'Modal Should' },
+      { dia: 3, num: 6, tipo: 'atividade', tipoLabel: '✏️ Atividade', titulo: 'Should — Mini-cartaz', desc: 'Produção de cartaz de saúde em duplas com should', badge: 'Produção em Duplas' },
+    ]
+  },
+  {
+    num: 4, tema: 'Must e Have To', cor: 's4',
+    aulas: [
+      { dia: 1, num: 7, tipo: 'conteudo', tipoLabel: '📚 Conteúdo', titulo: 'Modal Must', desc: 'Farmers must wake up early — obrigação forte · Jogo "Obrigação ou Conselho?"', badge: 'Modal Must' },
+      { dia: 3, num: 8, tipo: 'atividade', tipoLabel: '✏️ Atividade', titulo: 'Have to + Comparação', desc: 'Tabela Should × Must × Have to — classificar frases em duplas', badge: 'Have To' },
+    ]
+  },
+  {
+    num: 5, tema: 'Vocabulário de Saúde', cor: 's5',
+    aulas: [
+      { dia: 1, num: 9, tipo: 'ludica', tipoLabel: '🎲 Aula Lúdica', titulo: 'Saúde — Vocabulário', desc: 'Mímica dos sintomas: headache · fever · tired · sunburn', badge: 'Mímica' },
+      { dia: 3, num: 10, tipo: 'atividade', tipoLabel: '✏️ Atividade', titulo: 'Leitura de Folheto', desc: '"Staying Healthy on the Farm" — pré-leitura + perguntas', badge: 'Compreensão Leitora' },
+    ]
+  },
+  {
+    num: 6, tema: 'Integração Modais + Saúde', cor: 's6',
+    aulas: [
+      { dia: 1, num: 11, tipo: 'atividade', tipoLabel: '✏️ Atividade', titulo: 'Saúde + Modais', desc: 'Mini-cartaz "Health Tips for Farm Workers" em duplas', badge: 'Produção Integrada' },
+      { dia: 3, num: 12, tipo: 'atividade', tipoLabel: '✏️ Atividade', titulo: 'Role Play — Saúde', desc: 'Diálogo médico/paciente + Turn and Talk situações urgentes', badge: 'Comunicação Oral' },
+    ]
+  },
+  {
+    num: 7, tema: 'Revisão Geral', cor: 's7',
+    aulas: [
+      { dia: 1, num: 13, tipo: 'revisao', tipoLabel: '🔁 Revisão', titulo: 'Jogo de Times', desc: '3 rodadas: mímica · tradução relâmpago · completar frases', badge: 'Revisão Lúdica' },
+      { dia: 3, num: 14, tipo: 'revisao', tipoLabel: '🔁 Revisão', titulo: 'Simulado Escrito', desc: 'Folha no formato da prova + correção coletiva detalhada', badge: 'Pré-Avaliação' },
+    ]
+  },
+  {
+    num: 8, tema: 'Avaliação + Devolutiva', cor: 's8',
+    aulas: [
+      { dia: 1, num: 15, tipo: 'avaliacao', tipoLabel: '📝 Avaliação', titulo: 'Avaliação Formal', desc: 'Vocabulário · Modais · Leitura · Produção — banco de palavras disponível', badge: '4 Partes · 10 pts' },
+      { dia: 3, num: 16, tipo: 'atividade', tipoLabel: '✏️ Atividade', titulo: 'Devolutiva + Autoaval.', desc: 'Correção coletiva + ficha "O que aprendi / O que melhorar"', badge: 'Autoavaliação' },
+    ]
+  },
+  {
+    num: 9, tema: 'Recuperação Paralela', cor: 's9',
+    aulas: [
+      { dia: 1, num: 17, tipo: 'recuperacao', tipoLabel: '🔄 Recuperação', titulo: 'Reensino Diferenciado', desc: 'Grupo A (avanço) + Grupo B (reensino com scaffolding total)', badge: 'Grupos Simultâneos' },
+      { dia: 3, num: 18, tipo: 'recuperacao', tipoLabel: '🔄 Recuperação', titulo: 'Atividade Substitutiva', desc: 'Prova acessível com banco de palavras + versão adaptada p/ laudo', badge: 'Recuperação' },
+    ]
+  },
+  {
+    num: 10, tema: 'Connecting Words: AND / BUT / BECAUSE', cor: 's10',
+    aulas: [
+      { dia: 1, num: 19, tipo: 'conteudo', tipoLabel: '📚 Conteúdo', titulo: 'AND e BUT', desc: 'Jogo "E ou Mas?" + frases com nomes dos alunos no quadro', badge: 'Adição · Contraste' },
+      { dia: 3, num: 20, tipo: 'ludica', tipoLabel: '🎲 Aula Lúdica', titulo: 'Jogo das Imagens + BECAUSE', desc: 'Pares de imagens → frases com AND/BUT + introdução BECAUSE', badge: 'Jogo de Imagens' },
+    ]
+  },
+  {
+    num: 11, tema: 'THEREFORE + Leitura com Conectivos', cor: 's11',
+    aulas: [
+      { dia: 1, num: 21, tipo: 'conteudo', tipoLabel: '📚 Conteúdo', titulo: 'THEREFORE', desc: 'Causa × consequência — transformar frases BECAUSE ↔ THEREFORE', badge: 'Causa · Resultado' },
+      { dia: 3, num: 22, tipo: 'atividade', tipoLabel: '✏️ Atividade', titulo: 'Leitura com Conectivos', desc: '"Life on the Farm: Challenges and Rewards" — sublinhar os 4 conectivos', badge: 'Compreensão Leitora' },
+    ]
+  },
+  {
+    num: 12, tema: 'Produção Final', cor: 's12',
+    aulas: [
+      { dia: 1, num: 23, tipo: 'producao', tipoLabel: '🖊️ Produção', titulo: 'Rascunho em Duplas', desc: 'Brainstorming coletivo + escrita guiada com estrutura scaffolded', badge: 'Produção Escrita' },
+      { dia: 3, num: 24, tipo: 'producao', tipoLabel: '🖊️ Produção', titulo: 'Versão Final + Mural', desc: 'Reescrita com feedback + Mural "Nossa Roça em Inglês"', badge: 'Celebração' },
+    ]
+  },
+  {
+    num: 13, tema: 'Consolidação + Ponte para o 3º Trimestre', cor: 's13',
+    aulas: [
+      { dia: 1, num: 25, tipo: 'consolidacao', tipoLabel: '🗺️ Consolidação', titulo: 'Mapa Mental Coletivo', desc: 'Chuva de inglês + mapa visual + ficha "Eu consigo..."', badge: 'Encerramento' },
+      { dia: 3, num: 26, tipo: 'consolidacao', tipoLabel: '🌟 Ponte', titulo: 'Prévia do Futuro (WILL)', desc: '"I will work / She will study" — sonhos dos alunos em inglês', badge: '3º Trimestre' },
+    ]
+  },
+];
+
+function renderSemana(s) {
+  const grid = DIAS.map((dia, i) => {
+    const aula = s.aulas.find(a => a.dia === i + 1);
+    if (!aula) {
+      return `<div class="dia-col"><div class="dia-header">${dia}</div><div class="dia-vazio">—</div></div>`;
+    }
+    return `
+      <div class="dia-col">
+        <div class="dia-header">${dia}</div>
+        <div class="dia-content">
+          <div class="aula-card tipo-${aula.tipo}">
+            <div class="aula-numero">${aula.num}</div>
+            <div class="aula-tipo">${aula.tipoLabel}</div>
+            <div class="aula-titulo">${aula.titulo}</div>
+            <div class="aula-desc">${aula.desc}</div>
+            <span class="aula-badge" style="background:rgba(0,0,0,0.08)">${aula.badge}</span>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+
+  return `
+    <div class="semana-bloco">
+      <div class="semana-header ${s.cor}">
+        <span>📅 Semana ${s.num} — ${s.tema}</span>
+        <span class="semana-tag">Aulas ${s.aulas.map(a=>a.num).join(' e ')}</span>
+      </div>
+      <div class="dias-grid">${grid}</div>
+    </div>`;
+}
+
+document.getElementById('planner').innerHTML = SEMANAS.map(renderSemana).join('');
+</script>
+</body>
+</html>
